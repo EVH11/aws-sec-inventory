@@ -1,0 +1,17 @@
+.venv
+__pycache__
+.ruff_cache
+.mypy_cache
+.pytest_cache
+dist
+*.tfstate
+*.tfstate.*backup
+*.tfvars
+.terraform/
+backend.hcl
+tfplan
+*.env
+.env*
+*.pem
+.claude/settings.local.json
+*ed25519*

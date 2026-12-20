@@ -1,0 +1,39 @@
+[project]
+name = "aws-sec-inventory"
+version = "0.0.1"
+description = "This project will create a CLI that reports common AWS security misconfigurations"
+readme = "README.md"
+authors = [
+    { name = "Percy", email = "92822641+EVH11@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+aws-sec-inventory = "aws_sec_inventory:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+extend-select = ["E501", "I", "B", "UP", "S"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
