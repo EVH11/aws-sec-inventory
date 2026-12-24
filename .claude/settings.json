@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+  "UV_CACHE_DIR": ".uv-cache"
+  },
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "allow": [
+      "Bash(uv run --frozen --offline pytest *)",
+      "Bash(uv run --frozen --offline ruff check *)",
+      "Bash(uv run --frozen --offline mypy *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(aws *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(terraform import *)",
+      "Bash(terraform state *)",
+      "Edit(/src/**)",
+      "Edit(/tests/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "denyWrite": ["./src", "./tests"]
+    }
+  }
+}

@@ -15,3 +15,4 @@ tfplan
 *.pem
 .claude/settings.local.json
 *ed25519*
+.uv-cache

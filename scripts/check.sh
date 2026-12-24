@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+uv sync --locked
 uv run ruff format
 uv run ruff check
 uv run mypy src
